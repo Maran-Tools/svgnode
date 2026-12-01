@@ -127,6 +127,9 @@ dynamic.sizeProperty().bind(slider.valueProperty());
 
 ### CSS
 
+Without a color, the SVG follows the text color of the theme. This is the same mechanism used by JavaFX too.
+Colors set in code, like `setTextFill(..)` or `setBackground(..)`, are not followed. Again, same as in JavaFX.
+
 ```css
 .svg-node {
     -fx-path: "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z";
@@ -201,6 +204,8 @@ Shows the functionality of `SvgNode`.
 
 - Using a `SvgNode` as `Label` and `Button` graphic, showing the automatic color switching based on the text color
 - Changing the path, color, and size of the `SvgNode`
+- Animations with CSS transitions and a `Timeline`
+- Font relative size with `-fx-size: 1em`
 
 ### SVG library explorer
 

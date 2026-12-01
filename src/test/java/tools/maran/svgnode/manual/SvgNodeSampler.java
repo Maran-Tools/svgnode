@@ -5,6 +5,10 @@ import java.util.Base64;
 import java.util.List;
 import java.util.function.Consumer;
 
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
@@ -12,6 +16,9 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
+import javafx.scene.control.Spinner;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.Tooltip;
@@ -20,8 +27,10 @@ import javafx.scene.layout.Border;
 import javafx.scene.layout.BorderStroke;
 import javafx.scene.layout.BorderStrokeStyle;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.util.Duration;
 
 import tools.maran.svgnode.SvgNode;
 
@@ -32,6 +41,8 @@ import tools.maran.svgnode.SvgNode;
 /// - Runtime path swapping
 /// - Runtime color changes
 /// - Runtime resize behavior
+/// - Animations (CSS transitions, Timeline)
+/// - Font relative size (em)
 ///
 /// @author Marius Hanl
 public class SvgNodeSampler {
@@ -67,26 +78,21 @@ public class SvgNodeSampler {
             new Named<>("128px", 128d)
     );
 
-    private final VBox view;
+    private final TabPane view;
 
     public SvgNodeSampler() {
-        view = new VBox(4);
-        view.setPadding(new Insets(4));
-        view.setAlignment(Pos.TOP_LEFT);
-
-        addLabels();
-        addButtonGraphics();
-        addStaticSvgs();
-        addSvgPathSwap();
-        addSvgColorChange();
-        addSvgResize();
+        view = new TabPane(
+                tab("Properties", this::addLabels, this::addStaticSvgs, this::addSvgPathSwap, this::addSvgColorChange,
+                        this::addSvgResize), tab("Animated", this::addButtonGraphics, this::addTimeline),
+                tab("Font relative", this::addFontRelative));
+        view.getStyleClass().add("sub-tabs");
     }
 
     public Node getView() {
         return view;
     }
 
-    private void addButtonGraphics() {
+    private void addButtonGraphics(VBox view) {
         view.getChildren().add(sectionLabel("Button Graphics automatically adjust"));
 
         Button buttonLight = createButtonWithCss("Light -> Dark on Hover (CSS)", """
@@ -141,7 +147,36 @@ public class SvgNodeSampler {
         view.getChildren().add(new HBox(4, buttonDark, buttonDark2));
     }
 
-    private void addLabels() {
+    private void addFontRelative(VBox view) {
+        view.getChildren().add(sectionLabel("-fx-size: 1em scales with the font size"));
+
+        Spinner<Integer> fontSize = new Spinner<>(8, 96, 13);
+        fontSize.setEditable(true);
+
+        Label text = new Label("Text");
+
+        SvgNode svgNode = new SvgNode(STAR);
+        Label label = new Label("Label graphic", new SvgNode(HEART));
+
+        HBox row = new HBox(8, text, svgNode);
+        row.setAlignment(Pos.CENTER_LEFT);
+
+        VBox container = new VBox(8, row, label);
+        container.getStyleClass().add("font-relative");
+
+        fontSize.valueProperty().subscribe(size -> view.getStylesheets().setAll(toBase64("""
+                .font-relative {
+                    -fx-font-size: %dpx;
+                }
+                .font-relative .svg-node {
+                    -fx-size: 1em;
+                }
+                """.formatted(size))));
+
+        view.getChildren().addAll(new HBox(8, new Label("Font size"), fontSize), new Separator(), container);
+    }
+
+    private void addLabels(VBox view) {
         view.getChildren().add(sectionLabel("Usage with Label, CSS (Hover), Background, Border"));
 
         Label label = new Label("SVG with text", new SvgNode(HEART));
@@ -164,12 +199,13 @@ public class SvgNodeSampler {
         SvgNode svgNodeBg = new SvgNode(HEART);
         svgNodeBg.setColor(Color.RED);
         svgNodeBg.setBackground(Background.fill(Color.MISTYROSE));
-        svgNodeBg.setBorder( new Border(new BorderStroke(Color.LIGHTGREEN, BorderStrokeStyle.SOLID, null, BorderStroke.THICK)));
+        svgNodeBg.setBorder(
+                new Border(new BorderStroke(Color.LIGHTGREEN, BorderStrokeStyle.SOLID, null, BorderStroke.THICK)));
 
         view.getChildren().add(new HBox(4, label, svgNodeHover, svgNodeBg));
     }
 
-    private void addStaticSvgs() {
+    private void addStaticSvgs(VBox view) {
         view.getChildren().addAll(new Separator(), sectionLabel("Static icons with Tooltip (24px)"));
 
         HBox staticRow = new HBox(12);
@@ -186,7 +222,7 @@ public class SvgNodeSampler {
         view.getChildren().add(staticRow);
     }
 
-    private void addSvgColorChange() {
+    private void addSvgColorChange(VBox view) {
         view.getChildren().addAll(new Separator(), sectionLabel("Runtime color change"));
 
         SvgNode colorTarget = new SvgNode(HEART, 40);
@@ -196,7 +232,7 @@ public class SvgNodeSampler {
         view.getChildren().add(new HBox(12, colorTarget, toggleBar));
     }
 
-    private void addSvgPathSwap() {
+    private void addSvgPathSwap(VBox view) {
         view.getChildren().addAll(new Separator(), sectionLabel("Runtime path swap"));
 
         SvgNode swappable = new SvgNode(HOME, 32);
@@ -206,7 +242,7 @@ public class SvgNodeSampler {
         view.getChildren().add(new HBox(12, swappable, toggleBar));
     }
 
-    private void addSvgResize() {
+    private void addSvgResize(VBox view) {
         view.getChildren().addAll(new Separator(), sectionLabel("Runtime resize"));
 
         SvgNode resizable = new SvgNode(STAR, 24);
@@ -214,6 +250,24 @@ public class SvgNodeSampler {
 
         HBox toggleBar = createToggleBar(SIZES, 1, resizable::setSize);
         view.getChildren().add(new VBox(4, toggleBar, resizable));
+    }
+
+    private void addTimeline(VBox view) {
+        view.getChildren().addAll(new Separator(), sectionLabel("Timeline on size and color"));
+
+        SvgNode svgNode = new SvgNode(HEART, 24);
+        svgNode.setColor(Color.CRIMSON);
+
+        Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), new KeyValue(svgNode.sizeProperty(), 64),
+                new KeyValue(svgNode.colorProperty(), Color.BLUEVIOLET)));
+        timeline.setAutoReverse(true);
+        timeline.setCycleCount(Animation.INDEFINITE);
+        timeline.play();
+
+        StackPane container = new StackPane(svgNode);
+        container.setMinSize(64, 64);
+        container.setMaxSize(64, 64);
+        view.getChildren().add(container);
     }
 
     private Button createButtonWithCss(String text, String css) {
@@ -260,6 +314,20 @@ public class SvgNodeSampler {
         Label label = new Label(text);
         label.getStyleClass().add("header");
         return label;
+    }
+
+    @SafeVarargs
+    private static Tab tab(String text, Consumer<VBox>... sections) {
+        VBox content = new VBox(4);
+        content.setPadding(new Insets(8));
+        content.setAlignment(Pos.TOP_LEFT);
+        for (Consumer<VBox> section : sections) {
+            section.accept(content);
+        }
+
+        Tab tab = new Tab(text, content);
+        tab.setClosable(false);
+        return tab;
     }
 
     private static String toBase64(String css) {

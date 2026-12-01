@@ -14,6 +14,7 @@
         -accent-bg:       #e8f0fe;
         -accent-bg-hover: #d8e4f8;
 
+        -fx-background: -surface;
         -fx-background-color: -bg;
     }
 }
@@ -34,6 +35,7 @@
         -accent-bg:       #1a2a40;
         -accent-bg-hover: #1e3350;
 
+        -fx-background: -surface;
         -fx-background-color: -bg;
     }
 }
@@ -42,10 +44,6 @@
     -fx-show-delay: 200ms;
     -fx-show-duration: 5000ms;
     -fx-hide-delay: 100ms;
-}
-
-.label {
-    -fx-text-fill: -text-primary;
 }
 
 .tab-pane > .tab-header-area > .headers-region > .tab {
@@ -85,8 +83,41 @@
     -fx-background-radius: 0 8 8 8;
 }
 
+/* Nested tabs, underlined so they differ from the outer tabs */
+
+.sub-tabs > .tab-header-area {
+    -fx-padding: 0 4;
+    -fx-border-color: -border;
+    -fx-border-width: 0 0 1 0;
+}
+
+.sub-tabs > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 6 12;
+}
+
+.sub-tabs > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: -surface-hover;
+}
+
+.sub-tabs > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: transparent;
+    -fx-border-color: -accent;
+}
+
+.sub-tabs > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: -accent-text;
+}
+
+.sub-tabs > .tab-content-area {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+}
+
 .radio-button {
-    -fx-text-fill: -text-primary;
     -fx-cursor: hand;
 }
 

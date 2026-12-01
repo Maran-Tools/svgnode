@@ -117,6 +117,7 @@ public class SvgLibraryExplorer {
                 new FontAwesomeLibrary());
 
         TabPane tabPane = new TabPane();
+        tabPane.getStyleClass().add("sub-tabs");
         for (SvgLibrary lib : libraries) {
             Tab tab = new Tab(lib.name(), lib.content());
             tab.setClosable(false);
