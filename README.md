@@ -74,14 +74,14 @@ Will work fine with SVG Libraries (see usage [below](#use-with-svg-libraries)) s
 <dependency>
     <groupId>tools.maran</groupId>
     <artifactId>svgnode</artifactId>
-    <version>2.0.1</version>
+    <version>2.1.0</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'tools.maran:svgnode:2.0.1'
+implementation 'tools.maran:svgnode:2.1.0'
 ```
 
 ## Usage
@@ -255,6 +255,16 @@ So what you have is usually this:
 The API of `SvgNode` matches what is the de-facto standard for SVG libraries, in a way that is compatible with JavaFX.
 
 #### Changelog
+
+##### Version 2.1.0
+
+This is a feature release.
+
+- As a graphic, the SVG takes the text color of more controls by default, like `CheckBox`, `RadioButton`, `Hyperlink`,
+  `MenuItem`, `MenuButton`, `ComboBox`, `TitledPane`, `Tab`, `Tooltip` and controls inside a cell
+- Setting `color` to `null` restores the default color of the stylesheet instead of making the SVG transparent.
+  This also fixes the SVG becoming invisible when a CSS rule setting `-fx-color` no longer matches, e.g. on `:hover`
+- Document the font relative size with `em` in CSS
 
 ##### Version 2.0.1
 
