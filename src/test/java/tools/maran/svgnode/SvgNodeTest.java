@@ -86,7 +86,7 @@ class SvgNodeTest extends CssTest {
     }
 
     @Test
-    @DisplayName("Setting SVG color to null clears fill to transparent")
+    @DisplayName("Setting SVG color to null restores the color of the stylesheet")
     void testColorToNull() {
         SvgNode node = new SvgNode(SQUARE, 24);
         node.setColor(Color.RED);
@@ -97,7 +97,7 @@ class SvgNodeTest extends CssTest {
         runOnFxThread(() -> node.setColor(null));
 
         image = showAndSnapshot(node);
-        assertPixelsColor(image, Color.TRANSPARENT);
+        assertPixelsColor(image, Color.BLACK);
     }
 
     @Test
@@ -121,6 +121,27 @@ class SvgNodeTest extends CssTest {
         assertPixelsColor(image, Color.TRANSPARENT, new Rectangle2D(0, 0, 48, 12));
         assertPixelsColor(image, Color.RED, new Rectangle2D(0, 12, 48, 24));
         assertPixelsColor(image, Color.TRANSPARENT, new Rectangle2D(0, 36, 48, 12));
+    }
+
+    @Test
+    @DisplayName("Removing the style class of a color restores the color of the stylesheet")
+    void testCssColorRemoved() {
+        SvgNode node = new SvgNode(SQUARE, 24);
+        node.getStylesheets().add(toBase64("""
+                .red {
+                    -fx-color: red;
+                }
+                """));
+        node.getStyleClass().add("red");
+
+        WritableImage image = showAndSnapshot(node);
+        assertPixelsColor(image, Color.RED);
+
+        runOnFxThread(() -> node.getStyleClass().remove("red"));
+
+        image = showAndSnapshot(node);
+        assertNull(node.getColor());
+        assertPixelsColor(image, Color.BLACK);
     }
 
     @Test
