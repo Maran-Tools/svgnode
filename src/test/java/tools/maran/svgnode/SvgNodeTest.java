@@ -179,6 +179,24 @@ class SvgNodeTest extends CssTest {
     }
 
     @Test
+    @DisplayName("CSS size in em is relative to the parent font size")
+    void testCssSizeEm() {
+        SvgNode node = new SvgNode(SQUARE);
+        node.setStyle("-fx-size: 2em;");
+        StackPane parent = new StackPane(node);
+        parent.setStyle("-fx-font-size: 20px;");
+
+        runOnFxThread(() -> applyAndLayout(new Scene(parent)));
+        assertEquals(40, node.getSize(), EPS);
+
+        runOnFxThread(() -> {
+            parent.setStyle("-fx-font-size: 10px;");
+            applyAndLayout(parent.getScene());
+        });
+        assertEquals(20, node.getSize(), EPS);
+    }
+
+    @Test
     @DisplayName("Empty SvgNode renders fully transparent")
     void testDefault() {
         SvgNode node = new SvgNode();
