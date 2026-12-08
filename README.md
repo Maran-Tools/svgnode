@@ -3,26 +3,17 @@
 A lightweight, optimized JavaFX node for rendering SVG paths at any size. Fully supports FXML, property binding, and CSS
 styling.
 
-![Sampler](https://github.com/Maran-Tools/svgnode/blob/demo/demo/sampler.webp)
+| Light                                                                              | Dark                                                                             |
+|------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
+| ![Sampler light](https://github.com/Maran-Tools/svgnode/blob/demo/docs/light.webp) | ![Sampler dark](https://github.com/Maran-Tools/svgnode/blob/demo/docs/dark.webp) |
 
-<details>
-<summary>SVG Libraries</summary>
+The SVG libraries:
 
-## Sampler with SVG Libraries
-
-### Material Design
-
-![Material Design](https://github.com/Maran-Tools/svgnode/blob/demo/demo/library_materialdesign.webp)
-
-### Bootstrap
-
-![Bootstrap](https://github.com/Maran-Tools/svgnode/blob/demo/demo/library_bootstrap.webp)
-
-### Font Awesome
-
-![FontAwesome](https://github.com/Maran-Tools/svgnode/blob/demo/demo/library_fontawesome.webp)
-
-</details>
+| Library         | Light                                                                                                     | Dark                                                                                                    |
+|-----------------|-----------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
+| Material Design | ![Material Design light](https://github.com/Maran-Tools/svgnode/blob/demo/docs/materialdesign-light.webp) | ![Material Design dark](https://github.com/Maran-Tools/svgnode/blob/demo/docs/materialdesign-dark.webp) |
+| Bootstrap       | ![Bootstrap light](https://github.com/Maran-Tools/svgnode/blob/demo/docs/bootstrap-light.webp)            | ![Bootstrap dark](https://github.com/Maran-Tools/svgnode/blob/demo/docs/bootstrap-dark.webp)            |
+| Font Awesome    | ![Font Awesome light](https://github.com/Maran-Tools/svgnode/blob/demo/docs/fontawesome-light.webp)       | ![Font Awesome dark](https://github.com/Maran-Tools/svgnode/blob/demo/docs/fontawesome-dark.webp)       |
 
 ## Table of Contents
 
@@ -189,13 +180,8 @@ SvgNode iconFA = new SvgNode(FASolid.HOME.path());
 
 The sampler is in the tests and can be used to show examples and manually test the `SvgNode`.
 
-Launch the following class located in the tests:
+Launch the class `tools.maran.svgnode.manual.Sampler` located in the tests.
 
-```shell
-tools.maran.svgnode.manual.Sampler
-```
-
-The sampler respects the light and dark color scheme of your OS, so you can see how it looks in both.
 There are two categories in the sampler.
 
 ### SvgNode sampler
@@ -211,7 +197,7 @@ Shows the functionality of `SvgNode`.
 
 Shows all SVGs in a grid from supported SVG libraries, ready to be explored.
 
-Contains all SVG libraries mentioned [above](#sampler-with-svg-libraries).
+Contains all SVG libraries mentioned [above](#with-svg-libraries).
 
 ## API and Motivation
 

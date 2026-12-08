@@ -5,6 +5,7 @@ import java.util.Locale;
 
 import javafx.animation.PauseTransition;
 import javafx.geometry.Insets;
+import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -12,6 +13,7 @@ import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.Separator;
 import javafx.scene.control.Slider;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
@@ -31,6 +33,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.util.Duration;
 
+import tools.maran.shadfx.Styles;
 import tools.maran.svg.SVG;
 import tools.maran.svg.bootstrap.Bootstrap;
 import tools.maran.svg.fontawesome.FABrand;
@@ -100,8 +103,9 @@ public class SvgLibraryExplorer {
         RadioButton plainTextRadio = new RadioButton("Plain text");
         plainTextRadio.setToggleGroup(copyFormatGroup);
 
-        HBox copyBox = new HBox(8, new Label("Click any SVG to copy as"), javaRadio, fxmlRadio, plainTextRadio);
-        copyBox.setAlignment(Pos.CENTER_LEFT);
+        VBox copyBox = new VBox(4, new Label("Click any SVG to copy as"), new HBox(8, javaRadio, fxmlRadio,
+                plainTextRadio));
+        sizeBar.getChildren().addAll(new Separator(Orientation.VERTICAL), copyBox);
 
         Debouncer sliderDebouncer = new Debouncer(Duration.millis(150));
         Debouncer searchDebouncer = new Debouncer(Duration.millis(250));
@@ -117,7 +121,6 @@ public class SvgLibraryExplorer {
                 new FontAwesomeLibrary());
 
         TabPane tabPane = new TabPane();
-        tabPane.getStyleClass().add("sub-tabs");
         for (SvgLibrary lib : libraries) {
             Tab tab = new Tab(lib.name(), lib.content());
             tab.setClosable(false);
@@ -131,14 +134,11 @@ public class SvgLibraryExplorer {
             }
         });
 
-        StackPane stackPane = new StackPane(tabPane);
-        stackPane.getStyleClass().add("content-area");
-
         view = new BorderPane();
-        VBox top = new VBox(4, searchBar, sizeBar, copyBox);
+        VBox top = new VBox(4, searchBar, sizeBar);
         BorderPane.setMargin(top, new Insets(4));
         view.setTop(top);
-        view.setCenter(stackPane);
+        view.setCenter(tabPane);
         view.setPadding(new Insets(4));
 
         tabPane.getSelectionModel().clearSelection();
@@ -192,7 +192,6 @@ public class SvgLibraryExplorer {
         Tooltip value = new Tooltip(displayName);
         value.setFont(Font.font(14));
         btn.setTooltip(value);
-        btn.getStyleClass().add("svg-button");
         btn.setOnAction(_ -> copyToClipboard(enumName));
 
         return btn;
@@ -233,29 +232,19 @@ public class SvgLibraryExplorer {
         filterIcons();
     }
 
-    private class BootstrapLibrary extends SvgLibrary {
+    private class BootstrapLibrary extends CategorizedSvgLibrary {
 
         BootstrapLibrary() {
-            populate();
-        }
-
-        @Override
-        String className() {
-            return Bootstrap.class.getSimpleName();
+            super(new Category("All", Bootstrap.class, Bootstrap.values()));
         }
 
         @Override
         String name() {
             return "Bootstrap";
         }
-
-        @Override
-        SVG[] values() {
-            return Bootstrap.values();
-        }
     }
 
-    /// A [SvgLibrary] with categorized SVG sets, displayed as pill toggle buttons.
+    /// A [SvgLibrary] with categorized SVG sets, displayed as a button group.
     ///
     /// Subclasses define their categories via [Category] records, and the toggle bar
     /// with population logic is handled automatically.
@@ -268,28 +257,18 @@ public class SvgLibraryExplorer {
 
         CategorizedSvgLibrary(Category... categories) {
             ToggleGroup group = new ToggleGroup();
-            HBox subBar = new HBox(0);
-            subBar.setAlignment(Pos.CENTER_LEFT);
+            HBox subBar = new HBox();
+            subBar.getStyleClass().add(Styles.BUTTON_GROUP);
             subBar.setPadding(new Insets(4));
 
-            for (int i = 0; i < categories.length; i++) {
-                Category cat = categories[i];
+            for (Category cat : categories) {
                 ToggleButton btn = new ToggleButton(cat.label());
                 btn.setUserData(cat);
                 btn.setToggleGroup(group);
-                applyPillStyle(btn, i, categories.length);
                 subBar.getChildren().add(btn);
             }
 
-            ScrollPane scrollPane = new ScrollPane(subBar);
-            scrollPane.setMinHeight(Region.USE_PREF_SIZE);
-            scrollPane.setMinViewportHeight(subBar.prefHeight(-1));
-
-            scrollPane.setFitToHeight(true);
-            scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-            scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-
-            content.getChildren().addFirst(scrollPane);
+            content.getChildren().addFirst(subBar);
 
             group.selectedToggleProperty().addListener((_, _, toggle) -> {
                 if (toggle == null) {
@@ -313,18 +292,6 @@ public class SvgLibraryExplorer {
         @Override
         SVG[] values() {
             return current;
-        }
-
-        private static void applyPillStyle(ToggleButton btn, int index, int count) {
-            if (count == 1) {
-                btn.getStyleClass().addAll("left-pill", "right-pill");
-            } else if (index == 0) {
-                btn.getStyleClass().add("left-pill");
-            } else if (index == count - 1) {
-                btn.getStyleClass().add("right-pill");
-            } else {
-                btn.getStyleClass().add("center-pill");
-            }
         }
 
         /// A named category backed by an SVG enum class.

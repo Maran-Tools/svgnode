@@ -32,6 +32,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
+import tools.maran.shadfx.Styles;
 import tools.maran.svgnode.SvgNode;
 
 /// Sampler for the [SvgNode]:
@@ -85,7 +86,6 @@ public class SvgNodeSampler {
                 tab("Properties", this::addLabels, this::addStaticSvgs, this::addSvgPathSwap, this::addSvgColorChange,
                         this::addSvgResize), tab("Animated", this::addButtonGraphics, this::addTimeline),
                 tab("Font relative", this::addFontRelative));
-        view.getStyleClass().add("sub-tabs");
     }
 
     public Node getView() {
@@ -278,8 +278,8 @@ public class SvgNodeSampler {
     }
 
     private <T> HBox createToggleBar(List<Named<T>> items, int defaultIndex, Consumer<T> onSelect) {
-        HBox box = new HBox(0);
-        box.setAlignment(Pos.CENTER_LEFT);
+        HBox box = new HBox();
+        box.getStyleClass().add(Styles.BUTTON_GROUP);
 
         ToggleGroup group = new ToggleGroup();
         group.selectedToggleProperty().addListener((_, _, toggle) -> {
@@ -289,20 +289,10 @@ public class SvgNodeSampler {
             onSelect.accept((T) toggle.getUserData());
         });
 
-        for (int i = 0; i < items.size(); i++) {
-            Named<T> item = items.get(i);
+        for (Named<T> item : items) {
             ToggleButton btn = new ToggleButton(item.label());
             btn.setUserData(item.value());
             btn.setToggleGroup(group);
-
-            if (i == 0) {
-                btn.getStyleClass().add("left-pill");
-            } else if (i == items.size() - 1) {
-                btn.getStyleClass().add("right-pill");
-            } else {
-                btn.getStyleClass().add("center-pill");
-            }
-
             box.getChildren().add(btn);
         }
 
@@ -312,7 +302,7 @@ public class SvgNodeSampler {
 
     private static Label sectionLabel(String text) {
         Label label = new Label(text);
-        label.getStyleClass().add("header");
+        label.getStyleClass().addAll(Styles.H4, Styles.BOLD);
         return label;
     }
 
