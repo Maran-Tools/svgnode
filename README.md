@@ -47,7 +47,7 @@ The SVG libraries:
 Will work fine with SVG Libraries (see usage [below](#use-with-svg-libraries)) such as:
 
 - [SVG-MaterialDesign](https://github.com/Maran-Tools/svg-materialdesign)
-- [SVG-Boostrap](https://github.com/Maran-Tools/svg-bootstrap)
+- [SVG-Bootstrap](https://github.com/Maran-Tools/svg-bootstrap)
 - [SVG-FontAwesome](https://github.com/Maran-Tools/svg-fontawesome)
 
 ## Installation
@@ -65,14 +65,14 @@ Will work fine with SVG Libraries (see usage [below](#use-with-svg-libraries)) s
 <dependency>
     <groupId>tools.maran</groupId>
     <artifactId>svgnode</artifactId>
-    <version>2.1.0</version>
+    <version>2.1.1</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'tools.maran:svgnode:2.1.0'
+implementation 'tools.maran:svgnode:2.1.1'
 ```
 
 ## Usage
@@ -80,6 +80,7 @@ implementation 'tools.maran:svgnode:2.1.0'
 ### Java
 
 ```java
+import javafx.scene.paint.Color;
 import tools.maran.svgnode.SvgNode;
 
 // Default size (24px)
@@ -188,7 +189,7 @@ There are two categories in the sampler.
 
 Shows the functionality of `SvgNode`.
 
-- Using a `SvgNode` as `Label` and `Button` graphic, showing the automatic color switching based on the text color
+- Using an `SvgNode` as `Label` and `Button` graphic, showing the automatic color switching based on the text color
 - Changing the path, color, and size of the `SvgNode`
 - Animations with CSS transitions and a `Timeline`
 - Font relative size with `-fx-size: 1em`
@@ -209,13 +210,13 @@ especially when supporting the light and dark color scheme.
 
 `SvgNode` aims to take that approach to a new level: Showing SVGs instead.
 
-While there is the `SvgPath` in JavaFX that does the heavy lifting of parsing the SVG path, rendering it pixel perfect
-is actually not that straight forward.
+While there is the `SVGPath` in JavaFX that does the heavy lifting of parsing the SVG path, rendering it pixel perfect
+is actually not that straightforward.
 In fact, even in JavaFX the SVGs (e.g. arrow) that are used rely on some weird CSS and sizing to get that done right.
 For example, the arrow in the TitledPane required a Region in a Region and a hardcoded padding.
 
 I think we can do better, and `SvgNode` encapsulates all that logic for you. It is always pixel perfect, works with most
-SVGs libraries out there and can easily change the color.
+SVG libraries out there and can easily change the color.
 
 ### API
 
@@ -226,9 +227,9 @@ Details about the API naming and changelog.
 For Web-Applications, there are many SVG libraries for all the different frameworks and SVG icon sets.
 They all have the following in common:
 
-- There is either a `icon=` property or you can use the SVG directly, like `<Home />`
+- There is either an `icon=` property or you can use the SVG directly, like `<Home />`
 - There is a `size` property (default is often 24)
-- There is `color` property
+- There is a `color` property
 
 So what you have is usually this:
 
@@ -241,6 +242,13 @@ So what you have is usually this:
 The API of `SvgNode` matches what is the de-facto standard for SVG libraries, in a way that is compatible with JavaFX.
 
 #### Changelog
+
+##### Version 2.1.1
+
+This is a documentation release.
+
+- Fix typos and mistakes in the README and Javadoc
+- Update dependencies
 
 ##### Version 2.1.0
 
@@ -262,13 +270,13 @@ This is a minor release.
 
 ##### Version 2.0.0
 
-This is release contains breaking changes. See below.
+This release contains breaking changes. See below.
 
 - Made all properties CSS styleable. This is especially interesting together with CSS transitions.
 - Renamed `svgColor` to `color`. This is a breaking change. See the naming above why this was done.
 - Extend from `Region`. Initially, `SvgNode` extended from `Parent` but unfortunately the JavaFX API will be against
   you.
-  You can influence the layout bounds calculation, it simply is not public. JavaFX will then try to derive the layout
+  You can't influence the layout bounds calculation, it simply is not public. JavaFX will then try to derive the layout
   bounds from the children, which is not what we want.
   This will lead to a wrong positioning in some cases where the SVG is more rectangular. It also results in a weird
   double layout, which is not the case with `Region`

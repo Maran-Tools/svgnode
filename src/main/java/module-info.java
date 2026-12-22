@@ -1,4 +1,4 @@
-/// Defines all components that are required and available in SVGNode.
+/// Defines all components that are required and available in SvgNode.
 ///
 /// @author Marius Hanl
 module tools.maran.svgnode {
