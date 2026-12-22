@@ -65,7 +65,7 @@ public class SvgNode extends Region {
     private StyleableDoubleProperty size;
     private StyleableObjectProperty<Paint> color;
 
-    /// Creates an empty {@code SvgNode} with no SVG path and the default fit dimensions.
+    /// Creates an empty `SvgNode` with no SVG path and the default fit dimensions.
     public SvgNode() {
         getStyleClass().add("svg-node");
 
@@ -269,10 +269,10 @@ public class SvgNode extends Region {
         svgContent.resizeRelocate(snapPositionX(x), snapPositionY(y), width, height);
     }
 
-    /// Gets the {@code CssMetaData} associated with this class.
-    /// Includes the {@code CssMetaData} of its superclasses.
+    /// Gets the `CssMetaData` associated with this class.
+    /// Includes the `CssMetaData` of its superclasses.
     ///
-    /// @return the {@code CssMetaData}
+    /// @return the `CssMetaData`
     public static List<CssMetaData<? extends Styleable, ?>> getClassCssMetaData() {
         return StyleableProperties.STYLEABLES;
     }

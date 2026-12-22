@@ -1,6 +1,6 @@
 package tools.maran.svgnode.manual;
 
-/// Launches the {@link SvgNodeSampler} application.
+/// Launches the [SvgNodeSampler] application.
 ///
 /// @author Marius Hanl
 public class Sampler {
